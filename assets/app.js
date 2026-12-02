@@ -694,7 +694,8 @@
         $('#minutes').value = c.minutes;
         $('#kcal').value = c.kcal;
         autoGrow();
-        $('#impulse').focus({ preventScroll: true });
+        // 칩 하나로 바로 판정까지 (한 번 눌러 체험)
+        $('#judgeBtn').click();
       });
       box.appendChild(b);
     });
