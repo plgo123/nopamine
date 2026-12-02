@@ -637,10 +637,13 @@
   function openShortcut() {
     $('#shortcutSheet').hidden = false;
     document.body.style.overflow = 'hidden';
+    $('#shortcutSheet .icon-btn').focus({ preventScroll: true });
   }
   function closeShortcut() {
+    if ($('#shortcutSheet').hidden) return;
     $('#shortcutSheet').hidden = true;
     document.body.style.overflow = '';
+    $('#shortcutBtn').focus({ preventScroll: true });
   }
 
   /* ---------- toast ---------- */
