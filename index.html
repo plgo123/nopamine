@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>노파민 — 오늘의 도파민, 여기서 끊고 가자</title>
-<meta name="description" content="쇼츠, 야식, 지름, 미루기. 지금 하려는 그거를 적으면 다가오는 일정에 붙여 한 번 찌르고, 참았을 때 1년 뒤 아끼는 돈과 시간을 숫자로 보여 줍니다.">
+<meta name="description" content="배민·쿠팡·유튜브를 누르기 직전 10초 멈춰 세우는 브레이크. 하려는 그거를 적으면 다가오는 일정에 붙여 한 번 찌르고, 참았을 때 1년 뒤 아끼는 돈과 시간을 숫자로 보여 줍니다.">
 <meta name="theme-color" content="#F4F1E8">
 <meta property="og:title" content="노파민 — 오늘의 도파민, 여기서 끊고 가자">
-<meta property="og:description" content="하려는 그거 적으면 1년 뒤 아끼는 돈과 시간으로 돌려줍니다.">
+<meta property="og:description" content="누르기 직전 10초 멈추는 브레이크. 참으면 1년 뒤 아끼는 돈과 시간으로 돌려줍니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plgo123.github.io/nopamine/">
 <meta property="og:image" content="https://plgo123.github.io/nopamine/assets/og.png">
@@ -36,7 +36,10 @@
     </button>
   </header>
 
-  <p class="tagline">하려는 그거, 1년 뒤 숫자로 돌려줄게.</p>
+  <p class="tagline">
+    <b>배민·쿠팡·유튜브 누르기 직전, 10초만 멈춰요.</b>
+    <span>실시간 감시나 강제 차단은 없어요. 누르기 전에 한 번 멈추는 10초 브레이크.</span>
+  </p>
 
   <main>
     <section class="ask" aria-labelledby="askTitle">
@@ -70,7 +73,18 @@
         <span>판독 받기</span>
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <p class="fine">금액·시간은 비워도 돼. 적을수록 숫자가 아파져.</p>
+      <p class="fine">금액·시간은 비워도 돼. 적을수록 1년 숫자가 아파져.</p>
+
+      <button type="button" class="shortcut-strip" id="shortcutBtn">
+        <span class="ss-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M11.4 2.2 4.6 11.1h4.3l-.7 6.7 6.9-9h-4.3l.6-6.6Z" fill="currentColor"/></svg>
+        </span>
+        <span class="ss-text">
+          <b>앱 열 때마다 자동 실행</b>
+          <span>아이폰 단축어로 30초 설정</span>
+        </span>
+        <svg class="ss-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </section>
 
     <section id="result" class="result" hidden aria-live="polite">
@@ -123,6 +137,7 @@
 
     <footer>
       <p>로그인 없어요. 기록은 이 브라우저에만 저장돼요.</p>
+      <p>폰을 감시하지 않아요. 누르기 직전에 한 번 멈추는 것뿐이에요.</p>
       <p class="made">제1회 선봄 AI 박람회 출품작</p>
     </footer>
   </main>
@@ -147,6 +162,54 @@
       <button type="button" class="mini-add" id="ddayAdd">추가</button>
     </div>
     <div class="presets" id="ddayPresets"></div>
+  </section>
+</div>
+
+<!-- Shortcut guide sheet -->
+<div class="sheet-wrap" id="shortcutSheet" hidden>
+  <div class="scrim" data-sclose></div>
+  <section class="sheet shortcut-sheet" role="dialog" aria-modal="true" aria-labelledby="shortcutTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="shortcutTitle">앱 열 때마다 자동 실행</h2>
+      <button type="button" class="icon-btn" data-sclose aria-label="닫기">
+        <svg viewBox="0 0 20 20" fill="none"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="sheet-desc">배달의민족·쿠팡·유튜브를 누르면 이 화면이 먼저 떠요. 아이폰이면 30초면 돼요.</p>
+
+    <p class="ss-note">노파민은 다른 앱을 지켜보거나 강제로 막지 않아요. 앱을 여는 순간, 10초 멈춰 서는 화면을 먼저 띄우는 방식이에요.</p>
+
+    <ol class="steps">
+      <li>
+        <span class="step-n">1</span>
+        <div>
+          <b>단축어 앱 열기</b>
+          <p>아래 <b>자동화</b> 탭 → <b>+</b> → <b>개인용 자동화 만들기</b></p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <div>
+          <b>앱 고르기</b>
+          <p><b>앱</b> 선택 → 배달의민족·쿠팡·유튜브 → <b>열릴 때</b> → <b>즉시 실행</b></p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <div>
+          <b>주소 붙여넣기</b>
+          <p><b>동작 추가</b> → <b>URL 열기</b> → 아래 주소를 넣으면 끝</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="url-box">
+      <code id="shortcutUrl">https://plgo123.github.io/nopamine/</code>
+      <button type="button" class="mini-add" id="copyUrlBtn">복사</button>
+    </div>
+
+    <p class="ss-foot">자동화는 앱마다 하나씩 만들어 주세요. 세 개면 세 번이에요.<br>안드로이드는 디지털 웰빙의 앱 타이머로 하루 사용 시간을 정해 둘 수 있어요.</p>
   </section>
 </div>
 

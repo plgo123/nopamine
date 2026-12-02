@@ -633,6 +633,16 @@
     document.body.style.overflow = '';
   }
 
+  /* ---------- 단축어 안내 ---------- */
+  function openShortcut() {
+    $('#shortcutSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeShortcut() {
+    $('#shortcutSheet').hidden = true;
+    document.body.style.overflow = '';
+  }
+
   /* ---------- toast ---------- */
   let toastTimer = 0;
   function toast(msg) {
@@ -644,6 +654,24 @@
   }
 
   /* ---------- 복사 ---------- */
+  async function writeClipboard(text, okMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(okMsg);
+    } catch (e) {
+      // 클립보드가 막힌 브라우저는 임시 입력으로 대신
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(okMsg); }
+      catch (err) { toast('복사가 안 됐어. 직접 골라줘.'); }
+      ta.remove();
+    }
+  }
+
   async function copyResult() {
     const v = state.current;
     if (!v) return;
@@ -659,22 +687,7 @@
       '',
       'nopamine — 지금 하려는 그거, 1년 뒤 숫자로'
     ].filter(Boolean);
-    const text = lines.join('\n');
-    try {
-      await navigator.clipboard.writeText(text);
-      toast('결과를 복사했어.');
-    } catch (e) {
-      // 클립보드가 막힌 브라우저는 임시 입력으로 대신
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); toast('결과를 복사했어.'); }
-      catch (err) { toast('복사가 안 됐어. 직접 골라줘.'); }
-      ta.remove();
-    }
+    await writeClipboard(lines.join('\n'), '결과를 복사했어.');
   }
 
   /* ---------- 초기화 ---------- */
@@ -782,6 +795,9 @@
     $('#ddayPill').addEventListener('click', openSheet);
     $('#resultDdayHint').addEventListener('click', openSheet);
     $$('[data-close]').forEach(el => el.addEventListener('click', closeSheet));
+    $('#shortcutBtn').addEventListener('click', openShortcut);
+    $$('[data-sclose]').forEach(el => el.addEventListener('click', closeShortcut));
+    $('#copyUrlBtn').addEventListener('click', () => writeClipboard($('#shortcutUrl').textContent.trim(), '주소를 복사했어.'));
     $('#ddayAdd').addEventListener('click', addDday);
     $('#ddayName').addEventListener('keydown', e => { if (e.key === 'Enter') addDday(); });
     $('#ddayDate').addEventListener('keydown', e => { if (e.key === 'Enter') addDday(); });
@@ -789,6 +805,7 @@
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       if (!$('#verdict').hidden) closeVerdict();
+      else if (!$('#shortcutSheet').hidden) closeShortcut();
       else if (!$('#ddaySheet').hidden) closeSheet();
     });
   }
