@@ -300,7 +300,7 @@
       else if (hours < 200) timeText = `${Math.round(hours * 10) / 10}시간`.replace('.0', '');
       else timeText = `${Math.round(hours / 24)}일`;
       const days = hours / 24;
-      timeNote = days >= 1 ? `온전한 하루 ${Math.round(days * 10) / 10}일` : '';
+      timeNote = days >= 1 ? `약 ${(Math.round(days * 10) / 10).toString().replace('.0', '')}일` : '';
     }
     const kg = kcal / 7700;
     return { money, minutes, hours, timeText, timeNote, kg };
