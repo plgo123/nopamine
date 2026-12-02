@@ -1,5 +1,5 @@
 /* 노파민 — Nopamine
-   충동 하나를 적으면 다가오는 일정에 붙여 찌르고, 참았을 때 1년 뒤를 계산한다. */
+   충동 하나를 적으면 다가오는 일정에 붙여 찌르고, 참았을 때 1년이면 얼마·몇 시간이 남는지 계산한다. */
 (() => {
   'use strict';
 
@@ -12,8 +12,8 @@
   const TYPES = {
     shop:  { label: '쇼핑·결제', bg: 'var(--type-shop-bg)',  fg: 'var(--type-shop)' },
     eat:   { label: '먹기·야식', bg: 'var(--type-eat-bg)',   fg: 'var(--type-eat)' },
-    watch: { label: '숏폼·영상', bg: 'var(--type-watch-bg)', fg: 'var(--type-watch)' },
-    delay: { label: '미루기·일', bg: 'var(--type-delay-bg)', fg: 'var(--type-delay)' },
+    watch: { label: '쇼츠·영상', bg: 'var(--type-watch-bg)', fg: 'var(--type-watch)' },
+    delay: { label: '미루기·할 일', bg: 'var(--type-delay-bg)', fg: 'var(--type-delay)' },
     rest:  { label: '눕기·휴식', bg: 'var(--type-rest-bg)',  fg: 'var(--type-rest)' },
     etc:   { label: '그냥 충동', bg: 'var(--type-etc-bg)',   fg: 'var(--type-etc)' }
   };
@@ -30,99 +30,99 @@
     shop: {
       any: [
         '장바구니에 일주일 넘게 있는 거, 아직도 필요해?',
-        '지금 사면 사흘은 좋고, 한 달은 후회한다.',
+        '지금 사면 사흘은 좋고, 한 달은 후회해.',
         '세일이라고? 네 지갑도 지금 세일 중이야.',
         '이거 사면 다음 결제는 언제 할 건데.',
         '필요해서 사는 거면 왜 손가락이 먼저 나갔지.',
         '결제 버튼 누르기 전에 통장 한 번만 보자.',
-        '오늘 안 사도 다음 주에 똑같이 산다. 그때 사.'
+        '오늘 안 사도 다음 주에 살 거면, 다음 주에 사.'
       ],
       big: [
-        '이 금액이면 이번 달 카드값이 또 너를 찾아온다.',
-        '사고 나서 기분 좋은 건 배송 풀리는 그 순간까지다.'
+        '이 금액이면 이번 달 카드값이 또 찾아와.',
+        '사고 나서 기분 좋은 건 택배 뜯을 때까지야.'
       ]
     },
     eat: {
       any: [
-        '지금 먹으면 내일 아침 얼굴 부어서 나온다.',
+        '지금 먹으면 내일 아침에 얼굴 부어.',
         '배고픈 게 아니라 심심한 거지?',
         '냉장고 문 열어봐. 거기 답 있어.',
         '이거 먹으려고 오늘 하루 버틴 거 아니잖아.',
-        '야식은 지금 맛있고, 내일은 무겁다.',
-        '먹고 나면 죄책감이 후식으로 온다.'
+        '야식은 지금 맛있고 내일은 무거워.',
+        '먹고 나면 죄책감이 후식으로 와.'
       ],
       big: [
-        '이 칼로리는 내일 아침 체중계가 다 기억한다.',
-        '이 시간에 이거 먹으면 오늘 하루가 통째로 아까워진다.'
+        '이 칼로리는 내일 아침 체중계가 다 기억해.',
+        '이 시간에 이거 먹으면 오늘 하루가 통째로 아까워져.'
       ]
     },
     watch: {
       any: [
         '쇼츠 한 시간이 세 시간 되는 거, 너도 알잖아.',
-        '다 보고 나면 남는 게 하나도 없다.',
-        '지금 보는 3분이 오늘 할 일을 밀어낸다.',
-        '알고리즘이 너를 보는 게 아니라, 네 시간을 먹고 있다.',
+        '다 보고 나면 남는 게 하나도 없어.',
+        '지금 보는 3분이 오늘 할 일을 밀어내고 있어.',
+        '알고리즘이 널 보는 게 아니라, 네 시간을 먹고 있어.',
         '한 편만? 그 말을 오늘 몇 번째 했는지 세 봐.',
         '끝나고 나서 "아 뭐 했지"가 또 올 거야.'
       ],
       big: [
-        '이 시간이면 책 반 권은 읽고도 남는다.'
+        '이 시간이면 책 반 권은 읽고 남아.'
       ]
     },
     delay: {
       any: [
         '내일의 너도 똑같이 이렇게 말할 거야.',
-        '시작만 하면 절반은 끝난다. 5분만 해.',
+        '시작만 하면 절반은 끝난 거야. 5분만 해.',
         '지금 하는 게 제일 싸. 나중은 항상 더 비싸.',
-        '미루는 동안에도 마음은 계속 그 일을 하고 있다.',
-        '누우면 오늘은 거기서 끝이다.',
+        '미루는 동안에도 마음은 계속 그 일을 하고 있어.',
+        '누우면 오늘은 거기서 끝이야.',
         '10분만 해보고 안 맞으면 그만두자. 일단 10분.',
-        '지금 안 하면 결국 밤에 하면서 더 오래 걸린다.'
+        '지금 안 하면 결국 밤에 하면서 더 오래 걸려.'
       ],
       big: [
-        '이만큼 쌓이면 그 일은 원래 크기보다 두 배로 커져서 돌아온다.'
+        '이만큼 쌓이면 그 일은 원래 크기보다 두 배로 커져서 돌아와.'
       ]
     },
     rest: {
       any: [
         '쉬는 것도 필요하지. 근데 지금은 쉴 때가 아니잖아.',
-        '10분만 눕자 → 두 시간. 늘 그랬다.',
+        '10분만 눕자 → 두 시간. 늘 그랬어.',
         '피곤한 게 아니라 하기 싫은 거면, 5분만 해보자.',
-        '눈 감으면 오늘은 거기서 끝이다. 일어나.'
+        '눈 감으면 오늘은 거기서 끝이야. 일어나.'
       ],
       big: [
-        '이만큼 누워 있으면 오늘 하루가 통째로 사라진다.'
+        '이만큼 누워 있으면 오늘 하루가 통째로 사라져.'
       ]
     },
     etc: {
       any: [
-        '물어보는 시점에 이미 답은 나와 있다.',
+        '물어보는 순간에 이미 답은 나와 있어.',
         '스스로도 좀 아닌 것 같아서 물어본 거지?',
-        '그거 해도 되냐고 묻는 것 자체가 답이다.',
+        '그거 해도 되냐고 묻는 것 자체가 답이야.',
         '3분만 더 생각해 봐. 진짜 원하는 거 맞아?'
       ],
       big: [
-        '이 크기면 물어보는 것도 이미 답이 나온 거다.'
+        '이 크기면 물어보는 것도 이미 답이 나온 거야.'
       ]
     }
   };
 
   const DDAY_LEAD = {
-    shop:  '{name} {d}인데 지갑부터 여네.',
-    eat:   '{name} {d}인데 입부터 여네.',
-    watch: '{name} {d}인데 영상부터 트네.',
-    delay: '{name} {d}인데 미루기부터 하네.',
-    rest:  '{name} {d}인데 눕기부터 하네.',
-    etc:   '{name} {d}인데 이게 먼저야?'
+    shop:  '{name} {d}인데, 지갑부터 여네.',
+    eat:   '{name} {d}인데, 입부터 여네.',
+    watch: '{name} {d}인데, 영상부터 보네.',
+    delay: '{name} {d}인데, 미루기부터 하네.',
+    rest:  '{name} {d}인데, 눕기부터 하네.',
+    etc:   '{name} {d}인데, 이게 먼저야?'
   };
   const DDAY_SKIP = { shop: '지갑', eat: '입', watch: '영상', delay: '미루', rest: '눕', etc: '' };
 
   const CHIPS = [
     { label: '새벽 치킨', type: 'eat',   text: '새벽에 치킨 시킬까', money: 23000, minutes: '', kcal: 1600 },
     { label: '쇼츠 1시간', type: 'watch', text: '쇼츠 한 시간만 더 볼까', money: '', minutes: 60, kcal: '' },
-    { label: '충동결제', type: 'shop',   text: '장바구니에 있는 거 결제할까', money: 59000, minutes: '', kcal: '' },
+    { label: '충동구매', type: 'shop',   text: '장바구니에 있는 거 결제할까', money: 59000, minutes: '', kcal: '' },
     { label: '내일로 미루기', type: 'delay', text: '오늘 할 일 내일로 미루고 누울까', money: '', minutes: 60, kcal: '' },
-    { label: '유튜브 계속', type: 'watch', text: '유튜브 계속 보기', money: '', minutes: 90, kcal: '' },
+    { label: '유튜브 계속', type: 'watch', text: '유튜브 그냥 계속 볼까', money: '', minutes: 90, kcal: '' },
     { label: '운동 패스', type: 'delay', text: '오늘 운동은 패스할까', money: '', minutes: 50, kcal: '' },
     { label: '아이스크림', type: 'eat',   text: '편의점에서 아이스크림 살까', money: 2500, minutes: '', kcal: 350 },
     { label: '카톡 미루기', type: 'delay', text: '카톡 답장 내일로 미룰까', money: '', minutes: 10, kcal: '' }
@@ -133,9 +133,9 @@
   const SUBSTITUTES = [
     { name: '제주 왕복 항공권', price: 120000, unit: '장', rank: 6 },
     { name: '아이폰', price: 1550000, unit: '대', rank: 5 },
-    { name: '한 달 식비', price: 400000, unit: '번', rank: 4 },
+    { name: '한 달치 장보기', price: 400000, unit: '번', rank: 4 },
     { name: '무선 이어폰', price: 129000, unit: '개', rank: 3 },
-    { name: '헬스장 3개월', price: 150000, unit: '번', rank: 2 },
+    { name: '헬스장 3개월권', price: 150000, unit: '장', rank: 2 },
     { name: '치킨', price: 20000, unit: '마리', rank: 1 },
     { name: '영화표', price: 15000, unit: '장', rank: 1 },
     { name: '책', price: 16000, unit: '권', rank: 1 },
@@ -244,7 +244,7 @@
       void $('#inputCard').offsetWidth;
       $('#inputCard').classList.add('shake');
       $('#impulse').focus();
-      toast('하려는 걸 먼저 적어줘.');
+      toast('하려는 걸 먼저 적어 주세요.');
       return null;
     }
 
@@ -415,17 +415,17 @@
     $('#vHint').hidden = hasNums;
     const freqLabel = state.freq === 'week' ? '주 1회 기준' : '매일 기준';
     if (v.money > 0) {
-      $('#vLabel').textContent = '1년 뒤 아끼는 돈';
+      $('#vLabel').textContent = '1년이면';
       $('#vMoney').textContent = won(s.money);
     } else if (v.minutes > 0) {
-      $('#vLabel').textContent = '1년에 아끼는 시간';
+      $('#vLabel').textContent = '1년이면';
       $('#vMoney').textContent = s.timeText;
     } else if (v.kcal > 0) {
-      $('#vLabel').textContent = '1년에 안 먹는 몸무게';
+      $('#vLabel').textContent = '1년이면';
       $('#vMoney').textContent = (s.kg >= 0.1 ? '-' + s.kg.toFixed(1) : '-0.1') + 'kg';
     } else {
       $('#vLabel').textContent = '한 번 참기';
-      $('#vMoney').textContent = '해볼 만한데.';
+      $('#vMoney').textContent = '참을 만해요.';
     }
     const bits = [];
     if (hasNums) bits.push(freqLabel);
@@ -438,7 +438,7 @@
     if (v.kcal > 0) bits.push((s.kg >= 0.1 ? '-' + s.kg.toFixed(1) : '-0.1') + 'kg');
     $('#vAlt').textContent = bits.join(' · ');
     $('#vResist').disabled = false;
-    $('#vResist').textContent = '알겠어, 참을게';
+    $('#vResist').textContent = '알겠어요, 참을게요';
 
     wrap.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -470,11 +470,11 @@
     save();
     renderLedger();
     $('#resistBtn').disabled = true;
-    $('#resistBtn').textContent = '오늘의 방어 기록됨';
+    $('#resistBtn').textContent = '오늘 참은 걸로 기록했어요';
     $('#vResist').disabled = true;
-    $('#vResist').textContent = '기록했어';
+    $('#vResist').textContent = '기록했어요';
     const n = state.records.filter(r => r.date === isoDate()).length;
-    toast(`기록했어. 오늘 ${n}번째 방어.`);
+    toast(`기록했어요. 오늘 ${n}번째예요.`);
     setTimeout(closeVerdict, 480);
   }
 
@@ -521,7 +521,7 @@
     if (!recent.length) {
       const li = document.createElement('li');
       li.className = 'empty-note';
-      li.textContent = '아직 참은 기록이 없어. 한 번만 참아보자.';
+      li.textContent = '아직 참은 기록이 없어요. 한 번 참으면 여기에 쌓여요.';
       li.style.background = 'transparent';
       list.appendChild(li);
       return;
@@ -538,7 +538,7 @@
       txt.textContent = `${dayLabel(r.date)} · ${r.text}`;
       const money = document.createElement('span');
       money.className = 'r-money';
-      money.textContent = r.money > 0 ? wonPlain(r.money) : '참음';
+      money.textContent = r.money > 0 ? wonPlain(r.money) : '참았어요';
       li.append(type, txt, money);
       list.appendChild(li);
     });
@@ -554,7 +554,7 @@
       pillText.textContent = `${near.name} ${dLabel(near.date)}`;
     } else {
       pill.classList.remove('has');
-      pillText.textContent = 'D-Day 추가';
+      pillText.textContent = '일정 추가';
     }
 
     const list = $('#ddayList');
@@ -566,7 +566,7 @@
     if (!sorted.length) {
       const li = document.createElement('li');
       li.className = 'empty';
-      li.textContent = '아직 일정이 없어. 하나 넣어두면 판정이 더 아파져.';
+      li.textContent = '아직 일정이 없어요. 하나 넣어두면 판정할 때 더 아파요.';
       list.appendChild(li);
       return;
     }
@@ -588,7 +588,7 @@
         save();
         renderDdays();
         if (state.current) { renderResult(rebuildCurrent()); }
-        toast('지웠어.');
+        toast('지웠어요.');
       });
       li.append(name, day, del);
       list.appendChild(li);
@@ -608,17 +608,17 @@
     const dateEl = $('#ddayDate');
     const name = nameEl.value.trim();
     const date = dateEl.value;
-    if (!name) { nameEl.focus(); toast('일정 이름을 적어줘.'); return; }
-    if (!date) { dateEl.focus(); toast('날짜를 골라줘.'); return; }
-    if (daysFromToday(date) < 0) { toast('지난 날짜는 안 돼.'); return; }
-    if (state.ddays.length >= 6) { toast('일정은 6개까지 넣을 수 있어.'); return; }
-    if (state.ddays.some(d => d.name === name && d.date === date)) { toast('이미 있는 일정이야.'); return; }
+    if (!name) { nameEl.focus(); toast('일정 이름을 적어 주세요.'); return; }
+    if (!date) { dateEl.focus(); toast('날짜도 골라 주세요.'); return; }
+    if (daysFromToday(date) < 0) { toast('지난 날짜는 넣을 수 없어요.'); return; }
+    if (state.ddays.length >= 6) { toast('일정은 6개까지 넣을 수 있어요.'); return; }
+    if (state.ddays.some(d => d.name === name && d.date === date)) { toast('이미 넣어 둔 일정이에요.'); return; }
     state.ddays.push({ id: String(Date.now()), name: name.slice(0, 16), date });
     save();
     nameEl.value = '';
     dateEl.value = '';
     renderDdays();
-    toast(`${name} ${dLabel(date)} 넣었어.`);
+    toast(`${name} ${dLabel(date)}, 넣었어요.`);
     if (state.current) renderResult(rebuildCurrent());
   }
 
@@ -670,7 +670,7 @@
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand('copy'); toast(okMsg); }
-      catch (err) { toast('복사가 안 됐어. 직접 골라줘.'); }
+      catch (err) { toast('복사가 안 됐어요. 직접 골라 주세요.'); }
       ta.remove();
     }
   }
@@ -684,13 +684,13 @@
       v.lead ? v.lead : '',
       v.line,
       '',
-      v.money > 0 ? `1년이면 ${won(s.money)} (${state.freq === 'week' ? '주 1회' : '매일'} 기준)` : '',
-      v.minutes > 0 ? `시간은 1년에 ${s.timeText}` : '',
-      v.kcal > 0 ? `몸무게는 ${s.kg >= 0.1 ? '-' + s.kg.toFixed(1) : '-0.1'}kg` : '',
+      v.money > 0 ? `1년 모으면 ${won(s.money)} (${state.freq === 'week' ? '주 1회' : '매일'} 기준)` : '',
+      v.minutes > 0 ? `시간은 1년 모으면 ${s.timeText}` : '',
+      v.kcal > 0 ? `몸무게는 1년 모으면 ${s.kg >= 0.1 ? '-' + s.kg.toFixed(1) : '-0.1'}kg` : '',
       '',
-      'nopamine — 지금 하려는 그거, 1년 뒤 숫자로'
+      '노파민 — 누르기 전에 10초, 1년 모으면 이만큼'
     ].filter(Boolean);
-    await writeClipboard(lines.join('\n'), '결과를 복사했어.');
+    await writeClipboard(lines.join('\n'), '결과를 복사했어요.');
   }
 
   /* ---------- 초기화 ---------- */
@@ -800,7 +800,7 @@
     $$('[data-close]').forEach(el => el.addEventListener('click', closeSheet));
     $('#shortcutBtn').addEventListener('click', openShortcut);
     $$('[data-sclose]').forEach(el => el.addEventListener('click', closeShortcut));
-    $('#copyUrlBtn').addEventListener('click', () => writeClipboard($('#shortcutUrl').textContent.trim(), '주소를 복사했어.'));
+    $('#copyUrlBtn').addEventListener('click', () => writeClipboard($('#shortcutUrl').textContent.trim(), '주소를 복사했어요.'));
     $('#ddayAdd').addEventListener('click', addDday);
     $('#ddayName').addEventListener('keydown', e => { if (e.key === 'Enter') addDday(); });
     $('#ddayDate').addEventListener('keydown', e => { if (e.key === 'Enter') addDday(); });
